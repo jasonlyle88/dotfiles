@@ -36,9 +36,7 @@
         <description/>
         <queries>
             <query minversion="8">
-                <sql><![CDATA[@~/.config/sqlcl/aliasScripts/listUsers/listUsers.sql
-alias listUsersAll=@~/.config/sqlcl/aliasScripts/listUsersAll.sql
-alias invalid=@~/.config/sqlcl/aliasScripts/invalid.sql]]></sql>
+                <sql><![CDATA[@~/.config/sqlcl/aliasScripts/listUsers/listUsers.sql]]></sql>
             </query>
         </queries>
     </alias>
@@ -46,8 +44,7 @@ alias invalid=@~/.config/sqlcl/aliasScripts/invalid.sql]]></sql>
         <description/>
         <queries>
             <query minversion="8">
-                <sql><![CDATA[@~/.config/sqlcl/aliasScripts/listUsersAll.sql
-alias invalid=@~/.config/sqlcl/aliasScripts/invalid.sql]]></sql>
+                <sql><![CDATA[@~/.config/sqlcl/aliasScripts/listUsersAll.sql]]></sql>
             </query>
         </queries>
     </alias>
