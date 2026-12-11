@@ -1,8 +1,8 @@
 shared:
     # Based on XDG_DATA_HOME
     # Persistent job task data and logs
-    pueue_directory: /Users/jlyle/.local/share
+    pueue_directory: {{ evn "XDG_DATA_HOME" }}/pueue
     # Based on XDG_RUNTIME_DIR
     # Runtime files such as the Unix socket and pueue.pid
-    runtime_directory: /var/folders/ms/jc837lk92y191nwhhkwxp0z40000gp/T
+    runtime_directory: {{ env "XDG_RUNTIME_DIR" }}/pueue-{{ .chezmoi.username }}
     use_unix_socket: true
