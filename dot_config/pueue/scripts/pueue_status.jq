@@ -11,37 +11,31 @@ def yellow: _ansi_bright(33);
 def cyan:   _ansi_bright(36);
 def white:  _ansi_bright(37);
 
+# Pueue encodes enum variants as strings or single-key objects.
+def variant_name:
+    if type == "object" then keys_unsorted[0]
+    else .
+    end;
+
+def styled_result:
+    variant_name
+    | if . == "Success" then green
+      elif . == "FailedToSpawn" then "Failed to spawn" | red
+      elif . == "DependencyFailed" then "Dependency failed" | red
+      else red
+      end;
+
 def styled_status:
-    # turn the status structure into a string with ANSI color applied
-    # this uses destructuring with the ?// alternatives operator
-    # (requires jq 1.6 or newer)
-    . as
-        {Done: $done}
-    ?// {Stashed: {enqueue_at: $enq}}
-    ?// $status
-    | if $done then
-        $done as
-            {FailedToSpawn: $serr, Failed: $ferr}
-        ?// $result
-        | if $ferr then
-            "Failed" | red
-        elif $serr then
-            "Failed to spawn" | red
-        elif $result == "DependencyFailed" then
-            "Dependency failed" | red
-        elif $result == "Success" then
-            "Success" | green
-        else
-            $result | red
-        end
-    elif $status == "Running" then
-        "Running" | green
-    elif ($status == "Paused" or $status == "Locked") then
-        $status | white
-    elif $status then
-        $status | yellow
-    else  # {Stashed: {enque_at: ...}}, but $enq can be null
-        "Stashed" | yellow
+    if type == "object" and has("Done") then
+        # Pueue 4 nests the result. Older versions store it directly under Done.
+        (.Done | if type == "object" and has("result") then .result else . end)
+        | styled_result
+    else
+        variant_name
+        | if . == "Running" then green
+          elif . == "Paused" or . == "Locked" then white
+          else yellow
+          end
     end;
 
 # Main filter
