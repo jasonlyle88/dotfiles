@@ -26,7 +26,9 @@ export XDG_BIN_HOME="${HOME}/.local/bin"
 export XDG_DATA_HOME="${HOME}/.local/share"
 export XDG_STATE_HOME="${HOME}/.local/state"
 if [[ "${OSTYPE}" == "darwin"* ]]; then
-    export XDG_RUNTIME_DIR="$(getconf 'DARWIN_USER_TEMP_DIR')"
+    XDG_RUNTIME_DIR="$(getconf 'DARWIN_USER_TEMP_DIR')"
+    XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR%/}"
+    export XDG_RUNTIME_DIR
 else
     export XDG_RUNTIME_DIR="/run/user/${UID}"
 fi
