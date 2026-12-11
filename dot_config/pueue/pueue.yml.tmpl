@@ -5,4 +5,5 @@ shared:
     # Based on XDG_RUNTIME_DIR
     # Runtime files such as the Unix socket and pueue.pid
     runtime_directory: {{ env "PUEUE_RUNTIME_DIR" }}
+    pid_path: {{ env "PUEUE_RUNTIME_DIR" }}//pueue-{{ .chezmoi.username }}.pid
     use_unix_socket: true
