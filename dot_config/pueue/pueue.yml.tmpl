@@ -6,5 +6,5 @@ shared:
     # Runtime files such as the socket and pid
     runtime_directory: {{ env "PUEUE_RUNTIME_DIR" }}
     use_unix_socket: true
-    unit_socket_path: {{ env "PUEUE_UNIX_SOCKET_PATH" }}
+    unix_socket_path: {{ env "PUEUE_UNIX_SOCKET_PATH" }}
     pid_path: {{ env "PUEUE_PID_PATH" }}
