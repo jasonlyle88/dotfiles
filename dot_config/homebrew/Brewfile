@@ -1,5 +1,3 @@
-tap "libkrun/krun", trusted: true
-tap "microsoft/inshellisense", "https://github.com/microsoft/inshellisense", trusted: true
 tap "mietzen/tap", trusted: true
 tap "pvinis/pvinis"
 tap "tsonglew/dutis", trusted: true
@@ -30,22 +28,23 @@ brew "glow"
 brew "gnupg"
 brew "gradle"
 brew "grep"
+brew "node"
+brew "inshellisense"
 brew "jfrog-cli"
 brew "jq"
 brew "jwt-cli"
 brew "kind"
+brew "krunkit"
 brew "kubernetes-cli"
 brew "mas"
 brew "maven"
 brew "mkcert"
 brew "ncdu"
-brew "node"
 brew "nss"
 brew "oci-cli"
 brew "openssh"
 brew "pinentry-mac"
 brew "pipx"
-brew "krunkit"
 brew "podman"
 brew "podman-compose"
 brew "procyon-decompiler"
@@ -62,8 +61,6 @@ brew "ykman"
 brew "yq"
 brew "yubico-piv-tool"
 brew "zoxide"
-brew "libkrun/krun/krunkit", trusted: true
-brew "microsoft/inshellisense/inshellisense"
 brew "mietzen/tap/keepassxc-cli", trusted: true
 brew "pvinis/pvinis/colortools", trusted: true
 brew "tsonglew/dutis/dutis", trusted: true
