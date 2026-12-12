@@ -30,6 +30,25 @@ printf -- '%s\n' "${h1}"
 # fi
 
 ############################################################################
+# Linux (yay/pacman)
+############################################################################
+if
+    command -v 'yay' 1>/dev/null 2>&1 ||
+    command -v 'pacman' 1>/dev/null 2>&1
+then
+    printf -- '\n'
+    printf -- '%s\n' "${h2}"
+    printf -- '%s %s\n' "${hs}" "Linux (yay/pacman)"
+    printf -- '%s\n' "${h2}"
+
+    if command -v 'yay' 1>/dev/null 2>&1; then
+        yay -Syu --noconfirm
+    elif command -v 'pacman' 1>/dev/null 2>&1; then
+        sudo pacman -Syu --noconfirm
+    fi
+fi
+
+############################################################################
 # Mac App Store
 ############################################################################
 if command -v 'mas' 1>/dev/null 2>&1; then
