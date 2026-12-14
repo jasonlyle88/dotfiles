@@ -165,6 +165,24 @@ if command -v 'mise' 1>/dev/null 2>&1; then
 fi
 
 ############################################################################
+# Colortools
+############################################################################
+if command -v 'mise' 1>/dev/null 2>&1; then
+    printf -- '\n'
+    printf -- '%s\n' "${h2}"
+    printf -- '%s %s\n' "${hs}" "Colortools"
+    printf -- '%s\n' "${h2}"
+
+    if ! command -v colortools 1>/dev/null 2>&1; then
+        mise use -g --fuzzy 'github:pvinis/colortools[asset_pattern=colortools-*.zip]@latest'
+    else
+        mise upgrade --global github:pvinis/colortools
+    fi
+
+    printf -- 'Completed\n'
+fi
+
+############################################################################
 # SQLcl
 ############################################################################
 if command -v 'mise' 1>/dev/null 2>&1 && [[ ${SYSTEM_UPDATE_INSTALL_SQLCL} -eq 1 ]]; then

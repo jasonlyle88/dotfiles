@@ -3,3 +3,6 @@ idiomatic_version_file_enable_tools = ["node"]
 
 [settings.python]
 compile = false
+
+[tools]
+"github:pvinis/colortools" = { version = "latest", asset_pattern = "colortools-*.zip" }

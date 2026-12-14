@@ -1,5 +1,4 @@
 tap "mietzen/tap", trusted: true
-tap "pvinis/pvinis"
 tap "tsonglew/dutis", trusted: true
 brew "age"
 brew "readline"
@@ -62,7 +61,6 @@ brew "yq"
 brew "yubico-piv-tool"
 brew "zoxide"
 brew "mietzen/tap/keepassxc-cli", trusted: true
-brew "pvinis/pvinis/colortools", trusted: true
 brew "tsonglew/dutis/dutis", trusted: true
 cask "1password"
 cask "1password-cli"
