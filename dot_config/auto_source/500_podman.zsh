@@ -14,40 +14,46 @@ fi
 ############################################################
 # Docker compatibility
 ############################################################
+() {
+    # Start with clean Zsh defaults and prevent changes from leaking out
+    emulate -L zsh
 
-# Setup DOCKER_HOST to point to the podman socket
-# This allows tools like docker-compose to work with podman
-PODMAN_SOCKET_PATH="$(podman machine info --format '{{.Host.EventsDir}}' 2>/dev/null)"
-PODMAN_CURRENT_MACHINE="$(podman machine info --format '{{.Host.CurrentMachine}}' 2>/dev/null)"
-PODMAN_CURRENT_MACHINE_STATE="$(podman machine info --format '{{.Host.MachineState}}' 2>/dev/null)"
-DOCKER_HOST_VALUE=''
+    local socket_path
+    local machine_name
+    local vm_socket
 
-# If there is no current machine, use the default podman socket path.
-# Otherwise, use the socket path for the current machine.
-if [[ -z "${PODMAN_CURRENT_MACHINE}" ]]; then
-    DOCKER_HOST_VALUE="${PODMAN_SOCKET_PATH}/podman.sock"
-else
-    DOCKER_HOST_VALUE="${PODMAN_SOCKET_PATH}/${PODMAN_CURRENT_MACHINE}-api.sock"
-fi
+    # Get machine name
+    machine_name="$(podman machine info --format '{{.Host.CurrentMachine}}' 2>/dev/null)" || return 0
 
-# If the current machine is running, but the socket file does not exist,
-# print a warning and unset DOCKER_HOST_VALUE.
-if [[ -n "${PODMAN_CURRENT_MACHINE}" && "${PODMAN_CURRENT_MACHINE_STATE}" == "Running" && ! -e "${DOCKER_HOST_VALUE}" ]]; then
-    printf -- "Podman machine '%s' is running, but the socket file '%s' does not exist. investigate.\n" "${PODMAN_CURRENT_MACHINE}" "${DOCKER_HOST_VALUE}" >&2
-    DOCKER_HOST_VALUE=''
-fi
+    if [[ -n "${machine_name}" ]]; then
+        # Process devices that use a Podman machine.
 
-# If DOCKER_HOST_VALUE is set and does not start with 'unix://', prepend it.
-if [[ -n "${DOCKER_HOST_VALUE}" && "${DOCKER_HOST_VALUE}" != 'unix://'* ]]; then
-    DOCKER_HOST_VALUE="unix://${DOCKER_HOST_VALUE}"
-fi
+        # Get the socket path and check that it is a socket that exists.
+        socket_path="$(podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.Path}}' "$machine_name" 2>/dev/null)" || return 0
+        [[ -S $socket_path ]] || return 0
 
-export DOCKER_HOST="${DOCKER_HOST_VALUE}"
+        vm_socket=$(podman --url "unix://$socket_path" info --format '{{.Host.RemoteSocket.Path}}' 2>/dev/null) || return 0
+        vm_socket=${vm_socket#unix://}
+        [[ $vm_socket == /* ]] || return 0
 
-# On macOS, we need to set the DOCKER_HOST environment variable for GUI apps as well
-if [[ "${OSTYPE}" == "darwin"* ]]; then
-    launchctl setenv DOCKER_HOST "${DOCKER_HOST}"
-fi
+        export DOCKER_HOST="unix://$socket_path"
+        export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE="$vm_socket"
+
+        if command -v launchctl 1>/dev/null 2>&1; then
+            # Make the same settings available to newly launched macOS GUI apps.
+            launchctl setenv DOCKER_HOST "$DOCKER_HOST" 2>/dev/null || true
+            launchctl setenv TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE "$TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE" 2>/dev/null || true
+        fi
+    else
+        # Process devices that run Podman machines natively.
+
+        # Get the socket path and check that it is a socket that exists.
+        socket_path="$(podman info --format '{{.Host.RemoteSocket.Path}}' 2>/dev/null)" || return 0
+        [[ -S $socket_path ]] || return 0
+
+        export DOCKER_HOST="unix://$socket_path"
+    fi
+}
 
 ############################################################
 # Podman compose settings
@@ -55,3 +61,6 @@ fi
 
 # do not show warning message that 'podman compose' is executing an external binary
 # export PODMAN_COMPOSE_WARNING_LOGS=false
+
+# Configure Docker-compatible clients to use the local Podman service.
+# On Linux, enable the rootless service with: systemctl --user enable --now podman.socket
