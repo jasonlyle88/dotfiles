@@ -421,6 +421,26 @@ if command -v 'pipx' 1>/dev/null 2>&1; then
     printf -- 'Completed\n'
 fi
 
+############################################################################
+# Nitro CLI
+############################################################################
+if command -v 'nitro-cli' 1>/dev/null 2>&1; then
+    printf -- '\n'
+    printf -- '%s\n' "${h2}"
+    printf -- '%s %s\n' "${hs}" "nitro-cli"
+    printf -- '%s\n' "${h2}"
+
+    if curl -qkf "$(npm config get '@idp:registry')" 1>/dev/null 2>&1; then
+        bun update -g --latest '@idp/nitro-cli'
+
+        printf -- '\n'
+        printf -- 'Completed\n'
+    else
+        printf -- '\n'
+        printf -- 'Unable to reach NPM registry\n'
+    fi
+fi
+
 printf -- '\n'
 printf -- '%s\n' "${h1}"
 printf -- '%s %s\n' "${hs}" "Completed system update"
