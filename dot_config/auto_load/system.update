@@ -415,7 +415,7 @@ if command -v 'pipx' 1>/dev/null 2>&1; then
     printf -- '%s %s\n' "${hs}" "PipX"
     printf -- '%s\n' "${h2}"
 
-    pipx upgrade-all
+    pipx upgrade-all --include-injected
 
     printf -- '\n'
     printf -- 'Completed\n'
